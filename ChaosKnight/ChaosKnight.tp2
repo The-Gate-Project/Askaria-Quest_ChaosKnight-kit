@@ -28,7 +28,7 @@ END
     LAF autotra_workaround END
 
 
-//  ACTION_DEFINE_ARRAY fl#noconvert BEGIN END
+  ACTION_DEFINE_ARRAY fl#noconvert BEGIN install END
 
  ACTION_DEFINE_ARRAY fl#reload BEGIN setup END
 
@@ -37,7 +37,7 @@ END
         infer_charsets = 1
       STR_VAR
         tra_path = EVAL ~ChaosKnight/Language/autotra~
-//        noconvert_array = fl#noconvert
+        noconvert_array = fl#noconvert
         reload_array = fl#reload
  END
 END
@@ -47,6 +47,8 @@ AUTO_TRA ~ChaosKnight/Language/autotra/%LANGUAGE%/D~
 LANGUAGE ~Korean~ ~korean~ ~ChaosKnight/Language/korean/setup.tra~
 LANGUAGE ~English~ ~english~ ~ChaosKnight/Language/english/setup.tra~
 LANGUAGE ~French~ ~french~ ~ChaosKnight/Language/french/setup.tra~
+LANGUAGE ~Chinese~ ~schinese~ ~ChaosKnight/Language/schinese/install.tra~
+
 
 BEGIN @0 /* Install the Chaos Knight Kit for BGT, BGEE, BG2EE, IWDEE or EET and Jacob, Npc pour BGT, BGEE ou EET */
 REQUIRE_PREDICATE (GAME_IS ~bgee bg2ee eet bgt iwdee~) @200 /*ChaosKnight must be installed on BGT, BGEE, BG2EE, IWDEE or EET*/
@@ -224,20 +226,20 @@ INT_VAR
   //biography = ....... // (optional, EE-only) The biography strref of your kit, added to clastext.2da.
 STR_VAR
   kit_name  = ~CHAOSK~
-  unusable  = ~0x04000000~ //kitlist.2daÀÇ unusable °ú class ¿µ¿ª, ÀÌ°Ç »õ·Î ¸¸µé¼ö¾ø°í ¿©±â ÀÖ´Â°Í Áß¿¡¼­ °ñ¶ó¾ß¿À·ù°¡ ¾È³­´ä´Ï´Ù. Å°Æ®º°·Î ¾Æ¸ÓÂø¿ëÁ¦ÇÑ ¼³Á¤ // unusable kit_class
+  unusable  = ~0x04000000~ //kitlist.2daì˜ unusable ê³¼ class ì˜ì—­, ì´ê±´ ìƒˆë¡œ ë§Œë“¤ìˆ˜ì—†ê³  ì—¬ê¸° ìˆëŠ”ê²ƒ ì¤‘ì—ì„œ ê³¨ë¼ì•¼ì˜¤ë¥˜ê°€ ì•ˆë‚œë‹µë‹ˆë‹¤. í‚¤íŠ¸ë³„ë¡œ ì•„ë¨¸ì°©ìš©ì œí•œ ì„¤ì • // unusable kit_class
   hpclass   = ~HPWAR~
-  clasweap  = ~1 1 1 0 0 1 1 1~ //clasweap 8°¡Áö¹«±âÅ¸ÀÔ »ç¿ë°¡´É¼³Á¤. // clasweap
-  weapprof  = ~2 2 0 2 5 5 2 0 2 2 2 2 2 2 2 2 2 5 2 2 5 5 2 0 0 0 0 0 2 2 2 3 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0~ //WEAPPROF ¹«±â ¼÷·Ãµµ ¼³Á¤.
-  abclasrq  = ~9 3 9 3 3 3~ //ÃÖ¼Ò ´É·ÂÄ¡ str dex con int wis chr. // abclasrq
-  abclsmod  = ~0 -2 0 -2 0 0~ // ´É·ÂÄ¡ º¯µ¿. // abclsmod
-  abdcdsrq  = ~9 3 9 3 3 3~ //ÀÌ Å°Æ®·Î µà¾óÇÏ±â À§ÇÑ ÃÖ¼ÒÄ¡. // abdcdsrq
-  abdcscrq  = ~9 3 9 3 3 3~ //ÀÌ Å°Æ®¿¡¼­ µà¾óÇÏ±â À§ÇÑ ÃÖ¼ÒÄ¡. // abdcscrq
-  alignmnt  = ~0 0 0 0 0 0 1 1 1~ // L_G L_N L_E N_G N_N N_E C_G C_N C_E »ç¿ë°¡Ä¡°ü ¼³Á¤. // alignmnt
-  dualclas  = ~0 0 0 0 0 0~ // µà¾ó Å¬·¡½º °¡´É ¿©ºÎ¼³Á¤. ¼ø¼­´ë·Î, ÆÄÀÌÅÍ, Å¬·¹¸¯, ¸ŞÀÌÁö, ½ÃÇÁ, µå·çÀÌµå, ·¹ÀÎÀúÀÓ. // dualclas
-  clab_path = EVAL ~ChaosKnight/2DA/clabjc01.2da~ //Å°Æ®¾îºô·¯Æ¼¿¡ °ü·ÃµÊ. ·¹º§¾÷ÇÒ¶§¸¶´Ù »ı±â´Â °íÀ¯´É·ÂÀ» Àû¿ëÇÔ. ÀÌ°Ç »õ·Î ¸¸µå´Â°Ô ÁÁ°ÚÁÒ. // clab_path
-  kittable  = ~K_F_H K_F_HE~ //Å°Æ® °¡´É Å¬·¹½º¿Í Á¾Á· ¼³Á¤. // kittable  
-  luabbr    = ~Fi0~ //ÆÄÀÌÅÍÀÇ ÇÏÀÌ¾îºô»ç¿ë. ´ë°Ô lu·Î ½ÃÀÛÇÏ´Â Å×ÀÌºí¿¡ ÀûÇôÀÖÀ½. // luabbr
-  stweap    = ~PLAT12 * HELM07 BAG20 RING06 RING31 * BOOT01 AMUL21 BRAC16 BELT06 * * * POTN52,5 POTN04,2 POTN14,5 HAMM07 SW1H27 XBOW06~ // 25STWEAP.2daÂü°í
+  clasweap  = ~1 1 1 0 0 1 1 1~ //clasweap 8ê°€ì§€ë¬´ê¸°íƒ€ì… ì‚¬ìš©ê°€ëŠ¥ì„¤ì •. // clasweap
+  weapprof  = ~2 2 0 2 5 5 2 0 2 2 2 2 2 2 2 2 2 5 2 2 5 5 2 0 0 0 0 0 2 2 2 3 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0~ //WEAPPROF ë¬´ê¸° ìˆ™ë ¨ë„ ì„¤ì •.
+  abclasrq  = ~9 3 9 3 3 3~ //ìµœì†Œ ëŠ¥ë ¥ì¹˜ str dex con int wis chr. // abclasrq
+  abclsmod  = ~0 -2 0 -2 0 0~ // ëŠ¥ë ¥ì¹˜ ë³€ë™. // abclsmod
+  abdcdsrq  = ~9 3 9 3 3 3~ //ì´ í‚¤íŠ¸ë¡œ ë“€ì–¼í•˜ê¸° ìœ„í•œ ìµœì†Œì¹˜. // abdcdsrq
+  abdcscrq  = ~9 3 9 3 3 3~ //ì´ í‚¤íŠ¸ì—ì„œ ë“€ì–¼í•˜ê¸° ìœ„í•œ ìµœì†Œì¹˜. // abdcscrq
+  alignmnt  = ~0 0 0 0 0 0 1 1 1~ // L_G L_N L_E N_G N_N N_E C_G C_N C_E ì‚¬ìš©ê°€ì¹˜ê´€ ì„¤ì •. // alignmnt
+  dualclas  = ~0 0 0 0 0 0~ // ë“€ì–¼ í´ë˜ìŠ¤ ê°€ëŠ¥ ì—¬ë¶€ì„¤ì •. ìˆœì„œëŒ€ë¡œ, íŒŒì´í„°, í´ë ˆë¦­, ë©”ì´ì§€, ì‹œí”„, ë“œë£¨ì´ë“œ, ë ˆì¸ì €ì„. // dualclas
+  clab_path = EVAL ~ChaosKnight/2DA/clabjc01.2da~ //í‚¤íŠ¸ì–´ë¹ŒëŸ¬í‹°ì— ê´€ë ¨ë¨. ë ˆë²¨ì—…í• ë•Œë§ˆë‹¤ ìƒê¸°ëŠ” ê³ ìœ ëŠ¥ë ¥ì„ ì ìš©í•¨. ì´ê±´ ìƒˆë¡œ ë§Œë“œëŠ”ê²Œ ì¢‹ê² ì£ . // clab_path
+  kittable  = ~K_F_H K_F_HE~ //í‚¤íŠ¸ ê°€ëŠ¥ í´ë ˆìŠ¤ì™€ ì¢…ì¡± ì„¤ì •. // kittable  
+  luabbr    = ~Fi0~ //íŒŒì´í„°ì˜ í•˜ì´ì–´ë¹Œì‚¬ìš©. ëŒ€ê²Œ luë¡œ ì‹œì‘í•˜ëŠ” í…Œì´ë¸”ì— ì í˜€ìˆìŒ. // luabbr
+  stweap    = ~PLAT12 * HELM07 BAG20 RING06 RING31 * BOOT01 AMUL21 BRAC16 BELT06 * * * POTN52,5 POTN04,2 POTN14,5 HAMM07 SW1H27 XBOW06~ // 25STWEAP.2daì°¸ê³ 
   //bdstweap  = ~PLAT12 * HELM07 BAG20 RING06 RING31 * BOOT01 AMUL21 BRAC16 BELT06 * * * POTN52,5 POTN04,2 POTN14,5 HAMM07 SW1H27 XBOW06~
 RET
   kit_id
